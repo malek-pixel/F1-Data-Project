@@ -13,7 +13,10 @@ from pathlib import Path
 DB_PATH = Path(__file__).resolve().parents[2] / "data" / "f1.db"
 
 
-def connect(path: Path = DB_PATH) -> sqlite3.Connection:
+def connect(path: Path | None = None) -> sqlite3.Connection:
+    # Resolved at call time, not bound as a default, so the Vercel entrypoint
+    # (api/index.py) can repoint DB_PATH before the first request.
+    path = path or DB_PATH
     if not path.exists():
         raise RuntimeError(f"Database not found at {path}. Run: python -m backend.etl.build")
     conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
