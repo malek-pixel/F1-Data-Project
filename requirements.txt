@@ -34,4 +34,4 @@ fastf1>=3.4
 # the deployed API. Recorded rather than left implicit so the next `pip-audit`
 # does not re-raise a question already answered. Verified to resolve with
 # fastf1 unchanged.
-msgpack>=1.2.3
+msgpack>=1.2.4
