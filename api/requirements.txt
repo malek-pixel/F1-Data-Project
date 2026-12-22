@@ -1,4 +1,4 @@
 # Runtime dependencies of the deployed API only. The root requirements.txt
 # also carries ingestion tooling (fastf1, psycopg) that the API never imports.
 fastapi>=0.110
-pydantic>=2.6
+pydantic>=2.14.4

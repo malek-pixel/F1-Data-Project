@@ -2,7 +2,7 @@
 # layers use only the standard library (csv, sqlite3, statistics).
 fastapi>=0.110
 uvicorn[standard]>=0.27
-pydantic>=2.6
+pydantic>=2.14.4
 pytest>=8.0
 httpx>=0.27
 
